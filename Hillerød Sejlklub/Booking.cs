@@ -10,10 +10,12 @@ namespace Hillerød_Sejlklub
         private DateTime _startDate;
         private DateTime _endDate;
         private string _destination;
+        private DateTime
 
         public Booking(int bookingId, DateTime startDate, DateTime endDate, string destination)
         {
             _bookingId = bookingId;
+
             _startDate = startDate;
             _endDate = endDate;
             _destination = destination;
