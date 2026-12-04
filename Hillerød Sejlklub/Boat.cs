@@ -28,5 +28,6 @@ namespace Hillerød_Sejlklub
         {
             return $"Boat ID: {_boatId}, Name: {_name}, Type: {_boatType}, Model: {_model}, Sail Number: {_sailNumber}, Motor Info: {_motorInfo}, Build Year: {_buildYear}";
         }
+
     }
 }
