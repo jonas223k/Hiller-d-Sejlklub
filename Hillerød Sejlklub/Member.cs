@@ -2,8 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Hillerød_Sejlklub
-{
+
     public class Member
     {
         private int _memberId;
@@ -11,7 +10,8 @@ namespace Hillerød_Sejlklub
         private string _address;
         private string _email;
         private string _phoneNumber;
-        public Member(int memberId, string name, string address, string email, string phoneNumber)
+    public string name { get { return _name; } }
+    public Member(int memberId, string name, string address, string email, string phoneNumber)
         {
             _memberId = memberId;
             _name = name;
@@ -24,4 +24,4 @@ namespace Hillerød_Sejlklub
             return $"Member ID: {_memberId}, Name: {_name}, Address: {_address}, Email: {_email}, Phone Number: {_phoneNumber}";
         }
     }
-}
+

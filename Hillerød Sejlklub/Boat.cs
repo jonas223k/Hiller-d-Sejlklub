@@ -2,8 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Hillerød_Sejlklub
-{
+
     public class Boat
     {
         private int _boatId;
@@ -13,8 +12,10 @@ namespace Hillerød_Sejlklub
         private int _sailNumber;
         private string _motorInfo;
         private int _buildYear;
+    public string Name { get { return _name; } }
+    public int BoatId { get { return _boatId;  } }
 
-        public Boat(int boatId, string name, string boatType, string model, int sailNumber, string motorInfo, int buildYear)
+    public Boat(int boatId, string name, string boatType, string model, int sailNumber, string motorInfo, int buildYear)
         {
             _boatId = boatId;
             _name = name;
@@ -30,4 +31,4 @@ namespace Hillerød_Sejlklub
         }
 
     }
-}
+
