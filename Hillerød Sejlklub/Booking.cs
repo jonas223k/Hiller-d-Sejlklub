@@ -37,5 +37,6 @@ public class Booking
            $"Boat: {_boat}\n" +
            $"Active: {IsActive()}";
     }
+
 }
 

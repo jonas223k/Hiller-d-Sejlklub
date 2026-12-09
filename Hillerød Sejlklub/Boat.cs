@@ -25,6 +25,7 @@ using System.Text;
             _motorInfo = motorInfo;
             _buildYear = buildYear;
         }
+
         public override string ToString()
         {
             return $"Boat ID: {_boatId}, Name: {_name}, Type: {_boatType}, Model: {_model}, Sail Number: {_sailNumber}, Motor Info: {_motorInfo}, Build Year: {_buildYear}";

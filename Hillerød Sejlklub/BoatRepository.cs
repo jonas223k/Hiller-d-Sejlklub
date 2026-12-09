@@ -4,7 +4,7 @@ using System.Text;
 
 
     public class BoatRepository
-    {
+{
     Dictionary<string, Boat> _boats = new Dictionary<string, Boat>();
     public void AddBoat(Boat boat)
     {

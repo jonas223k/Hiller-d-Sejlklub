@@ -23,7 +23,7 @@ public class MemberRepository
 
         foreach (Member member in _members)
         {
-            if (member.name.Contains(name))
+            if (member.name.ToLower().Contains(name.ToLower()))
             {
                 foundMembers.Add(member);
             }

@@ -1,15 +1,21 @@
 ﻿Member member1 = new Member(67, "Bodil", "Maglegårdsvej 2", "Bodil@example.com", "43343330");
-Console.WriteLine(member1);
+
 Member member2 = new Member(68, "Hans", "Maglegårdsvej 3", "Hans@example.com", "42206767");
-Console.WriteLine(member2);
+
+Event event1 = new Event("Sommerfest", "En fest for alle medlemmer", new DateTime(2026, 7, 1, 18, 0, 0), new DateTime(2026, 7, 2, 22, 0, 0), "Hillerød Sejlklub");
+
+
+
 
 Boat boat1 = new Boat(1, "Sea Breeze", "Sailboat", "Sun Odyssey 409", 12345, "Yamaha 200HP", 2020);
-Console.WriteLine(boat1);
+Boat boat2 = new Boat(2, "Wave Rider", "Motorboat", "Bayliner 175", 67890, "Mercury 150HP", 2018);
+Boat boat3 = new Boat(3, "Ocean Explorer", "Sailboat", "Beneteau Oceanis 38", 54321, "Yanmar 30HP", 2021);
+Boat boat4 = new Boat(4, "River Runner", "Motorboat", "Sea Ray 210", 98765, "Volvo Penta 200HP", 2019);
 
 Booking booking1 = new Booking(101, new DateTime(2026, 7, 1), new DateTime(2026, 7, 15), "Mediterranean ", member1, boat1);
-Console.WriteLine(booking1);
 
-Console.WriteLine($"er denne booking tilgængelig? {booking1.IsActive()}");
+EventRepository eventRepository = new EventRepository();
+eventRepository.AddEvent(event1);
 
 MemberRepository memberRepository = new MemberRepository();
 memberRepository.Add(member1);
@@ -24,14 +30,108 @@ foreach (Member member in memberRepository.GetAll())
     Console.WriteLine(member);
 }
 Console.WriteLine("\n===Søg efter medlemmer===:");
-string searchName = "Lejali";
+string searchName = "Bodil";
 foreach (Member member in memberRepository.SearchByName(searchName))
 {
     Console.WriteLine(member);
 }
 Console.WriteLine("\n===Alle både===:");
-BoatRepository boatRepository = new BoatRepository();   
+BoatRepository boatRepository = new BoatRepository();
+boatRepository.AddBoat(boat1);
+boatRepository.AddBoat(boat2);
+boatRepository.AddBoat(boat3);
+boatRepository.AddBoat(boat4);
+
 foreach (Boat boat in boatRepository.GetAll())
 {
     Console.WriteLine(boat);
+}
+
+bool running = true;
+BookingRepository bookingRepository = new BookingRepository();
+bookingRepository.AddBooking(booking1);
+while (running)
+{
+    Console.Clear();
+    Console.WriteLine("\n===Hillrød Sejlklub ===:");
+    Console.WriteLine("1. Tilføj medlem");
+    Console.WriteLine("2. Vis alle medlemmer");
+    Console.WriteLine("3. Søg efter medlemmer");
+    Console.WriteLine("4. Vis alle både");
+    Console.WriteLine("5. Vis alle bookings");
+    Console.WriteLine("6. Alle events");
+
+    Console.WriteLine("vælg en mulighed (1-6) eller tryk på 'q' for at afslutte:");
+    int choice = int.Parse(Console.ReadLine());
+
+    switch (choice)
+    {
+        case 1:
+            Console.WriteLine("opret nyt medlem:");
+            Console.WriteLine("indtast navn:");
+            string name = Console.ReadLine();
+
+            Console.WriteLine("indtast adresse:");
+            string address = Console.ReadLine();
+
+            Console.WriteLine("indtast email:");
+            string email = Console.ReadLine();
+
+            Console.WriteLine("indtast telefonnummer:");
+            string phone = Console.ReadLine();
+
+            int memberId = memberRepository.GetAll().Count + 1;
+            Member newMember = new Member(memberId, name, address, email, phone);
+
+            memberRepository.Add(newMember);
+
+            Console.WriteLine($"nyt medlem oprettet: {newMember}");
+            break; 
+        
+        case 2:
+            Console.WriteLine("alle medlemmer:");
+            foreach (Member member in memberRepository.GetAll())
+            {
+                Console.WriteLine(member);
+            }
+            break;
+        case 3:
+            Console.WriteLine("søg efter medlemmer:");
+            string memberSearchName = Console.ReadLine();
+            foreach (Member member in memberRepository.SearchByName(memberSearchName))
+            {
+                Console.WriteLine(member);
+            }
+            break;
+
+        case 4:
+            Console.WriteLine("alle både:");
+            foreach (Boat boat in boatRepository.GetAll())
+            {
+                Console.WriteLine(boat);
+            }
+            break;
+        case 5:
+            Console.WriteLine("alle bookings:");
+            foreach (Booking booking in bookingRepository.GetActive())
+            {
+                Console.WriteLine(booking);
+            }
+            break;
+        case 6:
+            Console.WriteLine("alle events:");
+            foreach (Event ev in eventRepository.GetAll())
+            {
+                Console.WriteLine(ev);
+            }
+            break;  
+        case 7:
+            running = false;
+            break;
+
+    }    
+    Console.WriteLine("\r\ntryk på en knap for at fortsætte...");
+    Console.ReadKey();
+
+
 }
