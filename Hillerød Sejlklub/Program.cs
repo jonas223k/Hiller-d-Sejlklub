@@ -180,7 +180,16 @@ while (running)
 
             foreach (Boat boat in boatRepository.GetAll())
             {
-                if (boat.BoatId == selectedBoatId)
+                if (selectedBoatId == null)
+                {
+                    Console.WriteLine("Båd findes ikke. Kun tilgængelige både kan bookes.");
+                    break;
+                }
+                if (selectedBoat.IsSailable())
+                {
+                    Console.WriteLine("Båd er ikke tilgængelig. Kun tilgængelige både kan bookes.");
+                    break;
+                }
                 {
                     selectedBoat = boat;
                     break;
