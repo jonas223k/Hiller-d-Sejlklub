@@ -9,6 +9,9 @@ Event event1 = new Event("Sommerfest", "En fest for alle medlemmer", new DateTim
 
 Boat boat1 = new Boat(1, "Sea Breeze", "Sailboat", "Sun Odyssey 409", 12345, "Yamaha 200HP", 2020);
 Boat boat2 = new Boat(2, "Wave Rider", "Motorboat", "Bayliner 175", 67890, "Mercury 150HP", 2018);
+boat2.NewRepair("rorpind knækket", new DateTime(2023, 6, 1), "R001");
+
+
 Boat boat3 = new Boat(3, "Ocean Explorer", "Sailboat", "Beneteau Oceanis 38", 54321, "Yanmar 30HP", 2021);
 Boat boat4 = new Boat(4, "River Runner", "Motorboat", "Sea Ray 210", 98765, "Volvo Penta 200HP", 2019);
 
@@ -60,8 +63,9 @@ while (running)
     Console.WriteLine("4. Vis alle både");
     Console.WriteLine("5. Vis alle bookings");
     Console.WriteLine("6. Alle events");
+    Console.WriteLine("7. Book en båd");
 
-    Console.WriteLine("vælg en mulighed (1-6) eller tryk på 'q' for at afslutte:");
+    Console.WriteLine("vælg en mulighed (1-7) eller tryk på 'q' for at afslutte:");
     int choice = int.Parse(Console.ReadLine());
 
     switch (choice)
@@ -86,8 +90,8 @@ while (running)
             memberRepository.Add(newMember);
 
             Console.WriteLine($"nyt medlem oprettet: {newMember}");
-            break; 
-        
+            break;
+
         case 2:
             Console.WriteLine("alle medlemmer:");
             foreach (Member member in memberRepository.GetAll())
@@ -124,7 +128,7 @@ while (running)
             {
                 Console.WriteLine(ev);
             }
-            break;  
+            break;
         case 7:
             Console.WriteLine("Book en båd:");
             Console.WriteLine("Tilgængelige både:");
@@ -134,7 +138,7 @@ while (running)
                 if (boat.IsSailable())
                 {
                     Console.WriteLine($"{boat.BoatId}: {boat.Name} - tilgængelige");
-                    
+
                 }
                 else
                 {
@@ -145,7 +149,7 @@ while (running)
                     Console.WriteLine($" Fejl  - {repair.Description}");
                 }
             }
-            
+
 
             Console.WriteLine("Indtast Medlem ID for at booke:");
             int selectedMemberId = int.Parse(Console.ReadLine());
@@ -192,15 +196,15 @@ while (running)
                 }
             }
             break;
-    
-            
+
+
 
 
         case 8:
             running = false;
             break;
 
-    }    
+    }
     Console.WriteLine("\r\ntryk på en knap for at fortsætte...");
     Console.ReadKey();
 
