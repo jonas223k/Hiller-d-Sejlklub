@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 
 
+// Booking = et medlem booker en båd fra start til slut.
 public class Booking
 {
     private int _bookingId;
@@ -11,7 +12,10 @@ public class Booking
     private string _destination;
     private Member _member;
     private Boat _boat;
+    public Member Member { get { return _member; } }
+    public Boat Boat { get { return _boat; } }
 
+    // Konstruktør
     public Booking(int bookingId, DateTime startDate, DateTime endDate, string destination, Member member, Boat boat)
     {
         _bookingId = bookingId;
@@ -21,11 +25,13 @@ public class Booking
         _member = member;
         _boat = boat;
     }
+    // Er bookingen i gang lige nu?
     public bool IsActive()
     {
         DateTime currentDate = DateTime.Now;
         return currentDate >= _startDate && currentDate <= _endDate;
     }
+    // ToString: viser alle oplysninger om bookingen.
     public override string ToString()
     {
         return 
