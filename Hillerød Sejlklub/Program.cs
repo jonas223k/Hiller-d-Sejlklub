@@ -16,7 +16,7 @@ boat2.NewRepair("rorpind knækket", new DateTime(2023, 6, 1), "R001");
 Boat boat3 = new Boat(3, "Ocean Explorer", "Sailboat", "Beneteau Oceanis 38", 54321, "Yanmar 30HP", 2021);
 Boat boat4 = new Boat(4, "River Runner", "Motorboat", "Sea Ray 210", 98765, "Volvo Penta 200HP", 2019);
 
-Booking booking1 = new Booking(101, new DateTime(2026, 7, 1), new DateTime(2026, 7, 15), "Mediterranean ", member1, boat1);
+Booking booking1 = new Booking(101, new DateTime(2026, 7, 1), new DateTime(2026, 7, 15), "standerhejsning", member1, boat1);
 
 EventRepository eventRepository = new EventRepository();
 eventRepository.AddEvent(event1);
