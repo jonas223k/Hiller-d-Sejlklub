@@ -7,6 +7,7 @@ using System.Text;
     {
         private int _memberId;
         private string _name;
+    public int MemberId { get { return _memberId; } }
         private string _address;
         private string _email;
         private string _phoneNumber;
@@ -19,9 +20,13 @@ using System.Text;
             _email = email;
             _phoneNumber = phoneNumber;
         }
+    
+   
+        
         public override string ToString()
         {
             return $"Member ID: {_memberId}, Name: {_name}, Address: {_address}, Email: {_email}, Phone Number: {_phoneNumber}";
         }
     }
+
 
