@@ -11,7 +11,7 @@ using System.Text;
         private string _address;
         private string _email;
         private string _phoneNumber;
-    public string name { get { return _name; } }
+    public string Name { get { return _name; } }
     public Member(int memberId, string name, string address, string email, string phoneNumber)
         {
             _memberId = memberId;

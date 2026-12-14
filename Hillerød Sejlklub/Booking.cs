@@ -33,7 +33,7 @@ public class Booking
            $"Start Date: {_startDate:dd-MM-yyyy}\n" +
            $"End Date: {_endDate:dd-MM-yyyy}\n" +
            $"Destination: {_destination}\n" +
-           $"Member: {_member.name}\n" +
+           $"Member: {_member.Name}\n" +
            $"Boat: {_boat}\n" +
            $"Active: {IsActive()}";
     }

@@ -2,9 +2,10 @@
 
 Member member2 = new Member(68, "Hans", "Maglegårdsvej 3", "Hans@example.com", "42206767");
 
-Event event1 = new Event("Sommerfest", "En fest for alle medlemmer", new DateTime(2026, 7, 1, 18, 0, 0), new DateTime(2026, 7, 2, 22, 0, 0), "Hillerød Sejlklub");
-
-
+Event event1 = new Event("standerhejsning", "En fest for alle medlemmer", new DateTime(2026, 7, 1, 18, 0, 0), new DateTime(2026, 7, 2, 22, 0, 0), "Hillerød Sejlklub");
+Event event2 = new Event("arbejdsdag", "En spændende sejladskonkurrence", new DateTime(2026, 8, 15, 9, 0, 0), new DateTime(2026, 8, 15, 17, 0, 0), "Hillerød Sejlklub");
+Event event3 = new Event("bro-optagning", "En fest for alle medlemmer", new DateTime(2026, 9, 5, 18, 0, 0), new DateTime(2026, 9, 5, 22, 0, 0), "Hillerød Sejlklub");
+Event event4 = new Event("sommerfrokost", "En fest for alle medlemmer", new DateTime(2026, 12, 10, 18, 0, 0), new DateTime(2026, 12, 10, 22, 0, 0), "Hillerød Sejlklub");
 
 
 Boat boat1 = new Boat(1, "Sea Breeze", "Sailboat", "Sun Odyssey 409", 12345, "Yamaha 200HP", 2020);
@@ -127,7 +128,11 @@ while (running)
             foreach (Event ev in eventRepository.GetAll())
             {
                 Console.WriteLine(ev);
+                Console.WriteLine($"Deltagere: {string.Join(", ", ev.GetAttendees().ConvertAll(m => m.Name))}");
             }
+            Console.WriteLine("Vil du tilføje en deltager til et event?");
+            Console.WriteLine("ja");
+            Console.WriteLine("nej");
             break;
         case 7:
             Console.WriteLine("Book en båd:");
