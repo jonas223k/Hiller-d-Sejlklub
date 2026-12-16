@@ -40,61 +40,6 @@ Member LoggedInMember = null;
 
 bool isAdmin = false;
 
-Console.WriteLine("=== LOGIN ===");
-Console.WriteLine("1. Log ind som medlem");
-Console.WriteLine("2. Log ind som admin");
-
-int loginType = int.Parse(Console.ReadLine());
-
-if (loginType == 1)
-{
-    Console.WriteLine("Indtast Medlem ID:");
-    int loginId = int.Parse(Console.ReadLine());
-
-    foreach (Member member in memberRepository.GetAll())
-    {
-        if (member.MemberId == loginId)
-        {
-            LoggedInMember = member;
-            break;
-        }
-    }
-
-    if (LoggedInMember == null)
-    {
-        Console.WriteLine("Medlem findes ikke.");
-        return;
-    }
-
-    
-}
-else if (loginType == 2)
-{
-    Console.WriteLine("Indtast admin kode:");
-    string adminCode = Console.ReadLine();
-
-    if (adminCode != "123")
-    {
-        Console.WriteLine("Forkert kode.");
-        return;
-    }
-    isAdmin = true;
-    Console.WriteLine("Admin logget ind.");
-}
-if (LoggedInMember != null)
-{
-    Console.WriteLine($"Velkommen, {LoggedInMember.Name}!");
-    Console.ReadKey();
-
-    if (isAdmin)
-    {
-        Console.WriteLine("===ADMIN MENU===.");
-    }
-    else
-    {
-        Console.WriteLine($"Velkommen, {LoggedInMember.Name}!");
-    }  
-}
 // Udskriv testdata, når programmet starter.
 Console.WriteLine("\n===BOOKINGS===");
     Console.WriteLine(booking1);
@@ -131,6 +76,57 @@ Console.WriteLine("\n===BOOKINGS===");
     // while: menuen bliver ved med at køre, så længe running er true.
     while (running)
     {
+        // Login vises kun, hvis ingen er logget ind
+        if (!isAdmin && LoggedInMember == null)
+        {
+            Console.Clear();
+            Console.WriteLine("=== LOGIN ===");
+            Console.WriteLine("1. Log ind som medlem");
+            Console.WriteLine("2. Log ind som admin");
+
+            int loginType = int.Parse(Console.ReadLine());
+
+            if (loginType == 1)
+            {
+                Console.WriteLine("Indtast Medlem ID:");
+                int loginId = int.Parse(Console.ReadLine());
+
+                foreach (Member member in memberRepository.GetAll())
+                {
+                    if (member.MemberId == loginId)
+                    {
+                        LoggedInMember = member;
+                        break;
+                    }
+                }
+
+                if (LoggedInMember == null)
+                {
+                    Console.WriteLine("Medlem findes ikke.");
+                    Console.ReadKey();
+                    continue;
+                }
+                Console.WriteLine($"Velkommen, {LoggedInMember.Name}!");
+            }
+            else if (loginType == 2)
+            {
+                Console.WriteLine("Indtast admin kode:");
+                string adminCode = Console.ReadLine();
+
+                if (adminCode != "123")
+                {
+                    Console.WriteLine("Forkert kode.");
+                    Console.ReadKey();
+                    continue;
+                }
+                isAdmin = true;
+                Console.WriteLine("Admin logget ind.");
+            }
+            else
+            {
+                continue;
+            }
+        }
         if (isAdmin)
         {
             Console.Clear();
@@ -139,7 +135,8 @@ Console.WriteLine("\n===BOOKINGS===");
             Console.WriteLine("2. vis alle events");
             Console.WriteLine("3. se alle medlemmer");
             Console.WriteLine("4. se alle både");
-            Console.WriteLine("5. log ud");
+            Console.WriteLine("5. tilføj medlem");
+            Console.WriteLine("6. log ud");
 
         int adminChoice = int.Parse(Console.ReadLine());
 
@@ -193,9 +190,31 @@ Console.WriteLine("\n===BOOKINGS===");
                 }
                 break;
             case 5:
+                Console.WriteLine("opret nyt medlem:");
+                Console.WriteLine("indtast navn:");
+                string name = Console.ReadLine();
+
+                Console.WriteLine("indtast adresse:");
+                string address = Console.ReadLine();
+
+                Console.WriteLine("indtast email:");
+                string email = Console.ReadLine();
+
+                Console.WriteLine("indtast telefonnummer:");
+                string phone = Console.ReadLine();
+
+                int memberId = memberRepository.GetAll().Count + 1;
+                Member newMember = new Member(memberId, name, address, email, phone);
+                memberRepository.Add(newMember);
+
+                Console.WriteLine($"nyt medlem oprettet: {newMember}");
+                break;
+
+            case 6:
                 {
                     Console.WriteLine("log ud");
-                    running = false;
+                    isAdmin = false;
+                    LoggedInMember = null;
                 }
                 break;
 
@@ -207,72 +226,30 @@ Console.WriteLine("\n===BOOKINGS===");
     }
             Console.Clear();
             Console.WriteLine("\n===Hillrød Sejlklub ===:");
-            Console.WriteLine("1. Tilføj medlem");
-            Console.WriteLine("2. Vis alle medlemmer");
-            Console.WriteLine("3. Søg efter medlemmer");
-            Console.WriteLine("4. Vis alle både");
-            Console.WriteLine("5. Vis alle bookings");
-            Console.WriteLine("6. Alle events");
-            Console.WriteLine("7. Book en båd");
+            Console.WriteLine($"Logget ind som: {LoggedInMember.Name}");
+            Console.WriteLine("1. Vis alle både");
+            Console.WriteLine("2. Vis alle bookings");
+            Console.WriteLine("3. Alle events");
+            Console.WriteLine("4. Book en båd");
 
-            Console.WriteLine("vælg en mulighed (1-7) eller tryk på 'q' for at afslutte:");
+            Console.WriteLine("vælg en mulighed (1-5) eller tryk på 'q' for at afslutte:");
             // int.Parse laver teksten om til et tal.
             int choice = int.Parse(Console.ReadLine());
 
             // switch vælger hvad der sker ud fra brugerens valg.
             switch (choice)
             {
-                // 1: Opret nyt medlem
+
+                // 1: Vis alle både
                 case 1:
-                    Console.WriteLine("opret nyt medlem:");
-                    Console.WriteLine("indtast navn:");
-                    string name = Console.ReadLine();
-
-                    Console.WriteLine("indtast adresse:");
-                    string address = Console.ReadLine();
-
-                    Console.WriteLine("indtast email:");
-                    string email = Console.ReadLine();
-
-                    Console.WriteLine("indtast telefonnummer:");
-                    string phone = Console.ReadLine();
-
-                    int memberId = memberRepository.GetAll().Count + 1;
-                    Member newMember = new Member(memberId, name, address, email, phone);
-
-                    memberRepository.Add(newMember);
-
-                    Console.WriteLine($"nyt medlem oprettet: {newMember}");
-                    break;
-
-                // 2: Vis alle medlemmer
-                case 2:
-                    Console.WriteLine("alle medlemmer:");
-                    foreach (Member member in memberRepository.GetAll())
-                    {
-                        Console.WriteLine(member);
-                    }
-                    break;
-                // 3: Søg efter medlemmer
-                case 3:
-                    Console.WriteLine("søg efter medlemmer:");
-                    string memberSearchName = Console.ReadLine();
-                    foreach (Member member in memberRepository.SearchByName(memberSearchName))
-                    {
-                        Console.WriteLine(member);
-                    }
-                    break;
-
-                // 4: Vis alle både
-                case 4:
                     Console.WriteLine("alle både:");
                     foreach (Boat boat in boatRepository.GetAll())
                     {
                         Console.WriteLine(boat);
                     }
                     break;
-                // 5: Vis bookinger, der er i gang
-                case 5:
+                // 2: Vis bookinger, der er i gang
+                case 2:
                     Console.WriteLine("alle bookings:");
                     foreach (Booking booking in bookingRepository.GetActive())
                     {
@@ -281,8 +258,8 @@ Console.WriteLine("\n===BOOKINGS===");
                     break;
 
 
-                // 6: Vis alle events
-                case 6:
+                // 3: Vis alle events
+                case 3:
                     Console.WriteLine("ALLE EVENTS:");
                     foreach (Event ev in eventRepository.GetAll())
                     {
@@ -327,8 +304,8 @@ Console.WriteLine("\n===BOOKINGS===");
                         break;
                     }
                     break;
-                // 7: Book en båd (case 5)
-                case 7:
+                // 4: Book en båd (case 4)
+                case 4:
                     Console.WriteLine("Book en båd:");
                     Console.WriteLine("Tilgængelige både:");
 
@@ -408,8 +385,8 @@ Console.WriteLine("\n===BOOKINGS===");
                     }
 
 
-                // 8: Afslut programmet
-                case 8:
+                // 5: Afslut programmet
+                case 5:
                     running = false;
                     break;
 
