@@ -9,6 +9,8 @@ Event event2 = new Event("arbejdsdag", "En spændende sejladskonkurrence", new D
 Event event3 = new Event("bro-optagning", "En fest for alle medlemmer", new DateTime(2026, 9, 5, 18, 0, 0), new DateTime(2026, 9, 5, 22, 0, 0), "Hillerød Sejlklub");
 Event event4 = new Event("sommerfrokost", "En fest for alle medlemmer", new DateTime(2026, 12, 10, 18, 0, 0), new DateTime(2026, 12, 10, 22, 0, 0), "Hillerød Sejlklub");
 
+Admin admin1 = new Admin(1);
+
 Boat boat1 = new Boat(1, "Sea Breeze", "Sailboat", "Sun Odyssey 409", 12345, "Yamaha 200HP", 2020);
 Boat boat2 = new Boat(2, "Wave Rider", "Motorboat", "Bayliner 175", 67890, "Mercury 150HP", 2018);
 // Wave Rider får en skade, så den ikke kan bookes.
@@ -137,8 +139,9 @@ Console.WriteLine("\n===BOOKINGS===");
             Console.WriteLine("2. vis alle events");
             Console.WriteLine("3. se alle medlemmer");
             Console.WriteLine("4. se alle både");
+            Console.WriteLine("5. log ud");
 
-            int adminChoice = int.Parse(Console.ReadLine());
+        int adminChoice = int.Parse(Console.ReadLine());
 
         switch (adminChoice)
         {
@@ -189,6 +192,14 @@ Console.WriteLine("\n===BOOKINGS===");
                     Console.WriteLine();
                 }
                 break;
+            case 5:
+                {
+                    Console.WriteLine("log ud");
+                    running = false;
+                }
+                break;
+
+
         } 
         Console.WriteLine("\r\ntryk på en knap for at fortsætte...");
         Console.ReadKey();

@@ -12,6 +12,10 @@ using System.Text;
     {
         _adminId = adminId;
     }
+    public Event CreateEvent(string title, string description, DateTime startDate, DateTime endDate, string location)
+    {
+        return new Event(title, description, startDate, endDate, location);
+    }
     // ToString: det der skrives, når vi udskriver en admin.
     public override string ToString()
     {
