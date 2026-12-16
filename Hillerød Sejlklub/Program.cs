@@ -64,7 +64,7 @@ if (loginType == 1)
         return;
     }
 
-    Console.WriteLine($"Velkommen {LoggedInMember.Name}");
+    
 }
 else if (loginType == 2)
 {
@@ -84,8 +84,17 @@ if (LoggedInMember != null)
     Console.WriteLine($"Velkommen, {LoggedInMember.Name}!");
     Console.ReadKey();
 
-    // Udskriv testdata, når programmet starter.
-    Console.WriteLine("\n===BOOKINGS===");
+    if (isAdmin)
+    {
+        Console.WriteLine("===ADMIN MENU===.");
+    }
+    else
+    {
+        Console.WriteLine($"Velkommen, {LoggedInMember.Name}!");
+    }  
+}
+// Udskriv testdata, når programmet starter.
+Console.WriteLine("\n===BOOKINGS===");
     Console.WriteLine(booking1);
     Console.WriteLine("\n===Alle medlemmer===:");
 
@@ -131,50 +140,60 @@ if (LoggedInMember != null)
 
             int adminChoice = int.Parse(Console.ReadLine());
 
-            switch (adminChoice)
-            {
-                case 1:
-                    Console.WriteLine("opret event:");
-                    Console.WriteLine("indtast titel:");
-                    string title = Console.ReadLine();
-                    Console.WriteLine("indtast beskrivelse:");
-                    string description = Console.ReadLine();
-                    Console.WriteLine("indtast startdato og tid (yyyy-MM-dd HH:mm):");
-                    DateTime startDate = DateTime.ParseExact(Console.ReadLine(), "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
-                    Console.WriteLine("indtast slutdato og tid (yyyy-MM-dd HH:mm):");
-                    DateTime endDate = DateTime.ParseExact(Console.ReadLine(), "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
-                    Console.WriteLine("indtast sted:");
-                    string location = Console.ReadLine();
-                    Event newEvent = new Event(title, description, startDate, endDate, location);
-                    eventRepository.AddEvent(newEvent);
-                    Console.WriteLine($"nyt event oprettet: {newEvent}");
-                    break;
-                case 2:
-                    Console.WriteLine("alle events:");
-                    foreach (Event ev in eventRepository.GetAll())
+        switch (adminChoice)
+        {
+            case 1:
+                Console.WriteLine("opret event:");
+                Console.WriteLine("indtast titel:");
+                string title = Console.ReadLine();
+                Console.WriteLine("indtast beskrivelse:");
+                string description = Console.ReadLine();
+                Console.WriteLine("indtast startdato og tid (dd-MM-yyyy):");
+                DateTime startDate = DateTime.Parse(Console.ReadLine());
+
+
+                Console.WriteLine("indtast slutdato og tid (dd-MM-yyyy ):");
+                DateTime endDate = DateTime.Parse(Console.ReadLine());
+
+
+                Console.WriteLine("indtast sted:");
+                string location = Console.ReadLine();
+                Event newEvent = new Event(title, description, startDate, endDate, location);
+                eventRepository.AddEvent(newEvent);
+                Console.WriteLine($"nyt event oprettet: {newEvent}");
+                break;
+            case 2:
+                Console.WriteLine("alle events:");
+                foreach (Event ev in eventRepository.GetAll())
+                {
+                    Console.WriteLine($"Event ID: {ev.Id}, Titel: {ev.Title}");
+                }
+                break;
+            case 3:
+                Console.WriteLine("alle medlemmer:");
+                foreach (Member member in memberRepository.GetAll())
+                {
+                    Console.WriteLine(member);
+                }
+                break;
+            case 4:
+                Console.WriteLine("alle både:");
+                foreach (Boat boat in boatRepository.GetAll())
+                {
+                    Console.WriteLine(boat);
+
+                    foreach (Repair repair in boat.GetMaintenenceLog())
                     {
-                        Console.WriteLine($"Event ID: {ev.Id}, Titel: {ev.Title}");
+                        Console.WriteLine($" Fejl  - {repair.Description}");
                     }
-                    break;
-                case 3:
-                    Console.WriteLine("alle medlemmer:");
-                    foreach (Member member in memberRepository.GetAll())
-                    {
-                        Console.WriteLine(member);
-                    }
-                    break;
-                case 4:
-                    Console.WriteLine("alle både:");
-                    foreach (Boat boat in boatRepository.GetAll())
-                    {
-                        Console.WriteLine(boat);
-                        foreach (Repair repair in boat.GetMaintenenceLog())
-                        {
-                            Console.WriteLine($" Fejl  - {repair.Description}");
-                        }
-                    }
-                    break;
-            }
+                    Console.WriteLine();
+                }
+                break;
+        } 
+        Console.WriteLine("\r\ntryk på en knap for at fortsætte...");
+        Console.ReadKey();
+        continue;
+    }
             Console.Clear();
             Console.WriteLine("\n===Hillrød Sejlklub ===:");
             Console.WriteLine("1. Tilføj medlem");
@@ -387,5 +406,5 @@ if (LoggedInMember != null)
             Console.WriteLine("\r\ntryk på en knap for at fortsætte...");
             Console.ReadKey();
         }
-    }
-}
+    
+
