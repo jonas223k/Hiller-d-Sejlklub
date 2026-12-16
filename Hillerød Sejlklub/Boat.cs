@@ -14,6 +14,7 @@ public class Boat
     private int _sailNumber;
     private string _motorInfo;
     private int _buildYear;
+    // Bådens mål i meter (længde og bredde).
     private double _length;
     private double _width;
     // Liste med skader på båden (vedligeholdelseslog).

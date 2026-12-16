@@ -13,6 +13,7 @@ using System.Text;
     {
         _bookings.Add(booking);
     }
+    // Giver alle bookinger.
     public List<Booking> GetAll()
     {
         return _bookings;

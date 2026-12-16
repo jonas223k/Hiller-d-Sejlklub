@@ -25,6 +25,7 @@ using System.Text;
             _email = email;
             _phoneNumber = phoneNumber;
         }
+    // Retter medlemmets oplysninger.
     public void updateInformation(string name, string address, string email, string phoneNumber)
     {
         _name = name;

@@ -143,8 +143,10 @@ Console.WriteLine("\n===BOOKINGS===");
 
         int adminChoice = int.Parse(Console.ReadLine());
 
+        // switch vælger hvad der sker i admin-menuen.
         switch (adminChoice)
         {
+            // 1: Opret event (Admin opretter eventet med CreateEvent)
             case 1:
                 Console.WriteLine("opret event:");
                 Console.WriteLine("indtast titel:");
@@ -165,6 +167,7 @@ Console.WriteLine("\n===BOOKINGS===");
                 eventRepository.AddEvent(newEvent);
                 Console.WriteLine($"nyt event oprettet: {newEvent}");
                 break;
+            // 2: Vis alle events
             case 2:
                 Console.WriteLine("alle events:");
                 foreach (Event ev in eventRepository.GetAll())
@@ -172,6 +175,7 @@ Console.WriteLine("\n===BOOKINGS===");
                     Console.WriteLine($"Event ID: {ev.Id}, Titel: {ev.Title}");
                 }
                 break;
+            // 3: Vis alle medlemmer
             case 3:
                 Console.WriteLine("alle medlemmer:");
                 foreach (Member member in memberRepository.GetAll())
@@ -179,6 +183,7 @@ Console.WriteLine("\n===BOOKINGS===");
                     Console.WriteLine(member);
                 }
                 break;
+            // 4: Vis alle både og deres skader
             case 4:
                 Console.WriteLine("alle både:");
                 foreach (Boat boat in boatRepository.GetAll())
@@ -192,6 +197,7 @@ Console.WriteLine("\n===BOOKINGS===");
                     Console.WriteLine();
                 }
                 break;
+            // 5: Tilføj nyt medlem
             case 5:
                 Console.WriteLine("opret nyt medlem:");
                 Console.WriteLine("indtast navn:");
@@ -213,6 +219,7 @@ Console.WriteLine("\n===BOOKINGS===");
                 Console.WriteLine($"nyt medlem oprettet: {newMember}");
                 break;
 
+            // 6: Rediger et medlems oplysninger
             case 6:
                 Console.WriteLine("rediger medlem:");
                 int editMemberId = int.Parse(Console.ReadLine());
@@ -250,6 +257,7 @@ Console.WriteLine("\n===BOOKINGS===");
                 Console.WriteLine($"opdaterer medlem {memberToEdit.MemberId} med ny information...");
                
                 break;
+            // 7: Opret ny båd
             case 7:
                 {
                     Console.WriteLine("opret ny båd:");
@@ -275,6 +283,7 @@ Console.WriteLine("\n===BOOKINGS===");
                     Console.WriteLine($"Ny båd oprettet: {newBoat}");
                 }
                 break;
+            // 8: Registrer en skade på en båd
             case 8:
                 {
                     foreach (Boat boat in boatRepository.GetAll())
@@ -311,6 +320,7 @@ Console.WriteLine("\n===BOOKINGS===");
                 }
                 break;
 
+            // 9: Log ud, så login kommer frem igen
             case 9:
                 {
                     Console.WriteLine("log ud");
