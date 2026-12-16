@@ -14,6 +14,8 @@ public class Booking
     private Boat _boat;
     public Member Member { get { return _member; } }
     public Boat Boat { get { return _boat; } }
+    public DateTime StartDate { get { return _startDate; } }
+    public DateTime EndDate { get { return _endDate; } }
 
     // Konstruktør
     public Booking(int bookingId, DateTime startDate, DateTime endDate, string destination, Member member, Boat boat)

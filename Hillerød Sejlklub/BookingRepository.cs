@@ -27,7 +27,20 @@ using System.Text;
         }
         return activeBookings;
     }
-
+public bool IsBoatBooked(Boat boat, DateTime startDate, DateTime endDate)
+    {
+        foreach (Booking booking in _bookings)
+        {
+            if (booking.Boat == boat &&
+                ((startDate >= booking.StartDate && startDate <= booking.EndDate) ||
+                 (endDate >= booking.StartDate && endDate <= booking.EndDate) ||
+                 (startDate <= booking.StartDate && endDate >= booking.EndDate)))
+            {
+                return true; // Båden er allerede booket i det ønskede tidsrum.
+            }
+        }
+        return false; // Båden er ledig i det ønskede tidsrum.
+    }
 }
 
 

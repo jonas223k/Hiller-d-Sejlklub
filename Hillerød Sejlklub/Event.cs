@@ -18,6 +18,8 @@ using System.Text;
         private string _location;
         private List<Member> _participants;
     public int Id { get { return _id; } }
+    public string Title { get { return _title; } }
+    public DateTime startDate { get { return _startDate; } }
     // Konstruktør
     public Event(string title, string description, DateTime startDate, DateTime endDate, string location)
         {
@@ -31,9 +33,10 @@ using System.Text;
         // Slutdatoen må ikke være før startdatoen, ellers kastes en fejl.
         if (_endDate < _startDate)
         {
-            throw new ArgumentException("Slutdatoen kan ikke ligge før startdatoen.");
+            Console.WriteLine("Slutdatoen kan ikke ligge før startdatoen.");
+            return;
         }
-      
+
     }
 
     // Giver en kopi af listen med deltagere.
@@ -56,6 +59,15 @@ using System.Text;
     // Tilmeld et medlem.
     public void AddAttendee(Member member)
     {
+        foreach (Member Participant in _participants)
+        {
+            if (Participant.MemberId == member.MemberId)
+            {
+               Console.WriteLine("Medlem er allerede tilmeldt eventet.");
+                return;
+                
+            }
+        }
         _participants.Add(member);
     }
 
@@ -77,7 +89,8 @@ using System.Text;
         }
         else
         {
-            throw new ArgumentException("Can not change time to after end date must be earliere than " + _endDate);
+            Console.WriteLine("kan ikke ændre tid til før startdato " + _startDate);
+            return;
         }
     }
 
@@ -90,7 +103,8 @@ using System.Text;
         }
         else
         {
-            throw new ArgumentException("Can not change time to before start date " + _startDate);
+            Console.WriteLine("kan ikke ændre tid til før startdato " + _startDate);
+            return;
         }
     }
     // Ændrer beskrivelsen, hvis den ikke er tom.
