@@ -13,7 +13,11 @@ using System.Text;
     {
         _bookings.Add(booking);
     }
-    
+    public List<Booking> GetAll()
+    {
+        return _bookings;
+    }
+
        // Finder de bookinger, der er i gang lige nu.
        public List <Booking> GetActive()
     {

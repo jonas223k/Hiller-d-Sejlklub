@@ -25,11 +25,17 @@ using System.Text;
             _email = email;
             _phoneNumber = phoneNumber;
         }
-    
-   
-        
-        // ToString: bestemmer hvad der skrives, når vi udskriver et medlem.
-        public override string ToString()
+    public void updateInformation(string name, string address, string email, string phoneNumber)
+    {
+        _name = name;
+        _address = address;
+        _email = email;
+        _phoneNumber = phoneNumber;
+    }
+
+
+    // ToString: bestemmer hvad der skrives, når vi udskriver et medlem.
+    public override string ToString()
         {
             return $"Member ID: {_memberId}, Name: {_name}, Address: {_address}, Email: {_email}, Phone Number: {_phoneNumber}";
         }

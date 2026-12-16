@@ -14,6 +14,8 @@ public class Boat
     private int _sailNumber;
     private string _motorInfo;
     private int _buildYear;
+    private double _length;
+    private double _width;
     // Liste med skader på båden (vedligeholdelseslog).
     private List<Repair> _maintenenceLog = new List<Repair>();
     // Properties så andre klasser kan læse navn og id.
@@ -21,7 +23,7 @@ public class Boat
     public int BoatId { get { return _boatId; } }
 
     // Konstruktør
-    public Boat(int boatId, string name, string boatType, string model, int sailNumber, string motorInfo, int buildYear)
+    public Boat(int boatId, string name, string boatType, string model, int sailNumber, string motorInfo, int buildYear, double length, double width)
     {
         _boatId = boatId;
         _name = name;
@@ -30,12 +32,14 @@ public class Boat
         _sailNumber = sailNumber;
         _motorInfo = motorInfo;
         _buildYear = buildYear;
+        _length = length;
+        _width = width;
     }
 
     // ToString: viser alle bådens oplysninger.
     public override string ToString()
     {
-        return $"Boat ID: {_boatId}, Name: {_name}, Type: {_boatType}, Model: {_model}, Sail Number: {_sailNumber}, Motor Info: {_motorInfo}, Build Year: {_buildYear}";
+        return $"Båd ID: {_boatId}, Navn: {_name}, Type: {_boatType}, Model: {_model}, Sail Nummer: {_sailNumber}, Motor Info: {_motorInfo}, Byggeår: {_buildYear}, Længde: {_length}, Bredde: {_width}";
     }
 
     // Kan båden sejle? Nej, hvis der er en skade i loggen.

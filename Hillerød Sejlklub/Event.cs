@@ -63,12 +63,13 @@ using System.Text;
         {
             if (Participant.MemberId == member.MemberId)
             {
-               Console.WriteLine("Medlem er allerede tilmeldt eventet.");
+                Console.WriteLine("Medlem er allerede tilmeldt eventet.");
                 return;
-                
+
             }
         }
         _participants.Add(member);
+        Console.WriteLine($"Medlem tilmeldt eventet: {member.Name}");
     }
 
     // Frameld et medlem.
