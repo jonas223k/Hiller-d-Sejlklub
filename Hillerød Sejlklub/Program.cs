@@ -161,7 +161,7 @@ Console.WriteLine("\n===BOOKINGS===");
 
                 Console.WriteLine("indtast sted:");
                 string location = Console.ReadLine();
-                Event newEvent = new Event(title, description, startDate, endDate, location);
+                Event newEvent = admin1.CreateEvent(title, description, startDate, endDate, location);
                 eventRepository.AddEvent(newEvent);
                 Console.WriteLine($"nyt event oprettet: {newEvent}");
                 break;
