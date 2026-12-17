@@ -341,8 +341,9 @@ Console.WriteLine("\n===BOOKINGS===");
             Console.WriteLine("2. Vis alle bookings");
             Console.WriteLine("3. Alle events");
             Console.WriteLine("4. Book en båd");
+            Console.WriteLine("5. Log ud");
 
-            Console.WriteLine("vælg en mulighed (1-4) eller tryk på 'q' for at afslutte:");
+    Console.WriteLine("vælg en mulighed (1-5) eller tryk på 'q' for at afslutte:");
             // int.Parse laver teksten om til et tal.
             int choice = int.Parse(Console.ReadLine());
 
@@ -489,8 +490,16 @@ Console.WriteLine("\n===BOOKINGS===");
                     }
 
 
-                // 5: Afslut programmet
-                case 5:
+        case 5:
+            {
+                Console.WriteLine("log ud");
+                isAdmin = false;
+                LoggedInMember = null;
+            }
+            break;
+
+        // 5: Afslut programmet
+        case 6:
                     running = false;
                     break;
 
